@@ -1,0 +1,27 @@
+<script>
+// 全局Tab切换函数 — 独立于DOMContentLoaded，保证可用
+window.switchTab = function(el) {
+  if (!el) return;
+  var g = el.getAttribute('data-grp');
+  var t = el.getAttribute('data-tab');
+  if (!g || !t) return;
+  document.querySelectorAll('.tab-pill').forEach(function(x){ x.classList.remove('active'); });
+  el.classList.add('active');
+  var p = {prod:'prod-',ind:'ind-',evid:'evid-',risk:'risk-',fin:'fin-',val:'val-'}[g] || (g+'-');
+  document.querySelectorAll('[id^="'+p+'"]').forEach(function(d){ d.style.display='none'; });
+  var e = document.getElementById(p+t);
+  if (e) e.style.display='block';
+  // 调整ECharts
+  var m = {p1:'c1',i1:'c1',t1:'c2,c3',t2:'c5',t3:'c6',t4:'c7',v1:'c4',v2:'c8'};
+  var cs = m[t] || '';
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      cs.split(',').forEach(function(id){
+        if(id && window[id] && window[id].resize) try{window[id].resize()}catch(ex){}
+      });
+    });
+  });
+};
+// 确保所有tab-pill的onclick绑定到此函数
+</script>
+
